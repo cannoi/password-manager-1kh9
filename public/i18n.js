@@ -211,5 +211,49 @@
     return current;
   }
 
-  global.I18N = { t, setLocale, getLocale, locales: Object.keys(STRINGS) };
+  function applyTranslations() {
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const key = el.getAttribute('data-i18n');
+      const translated = t(key);
+      if (translated) {
+        if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') {
+          if (el.hasAttribute('placeholder')) el.placeholder = translated;
+        } else {
+          el.textContent = translated;
+        }
+      }
+    });
+    document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+      const key = el.getAttribute('data-i18n-placeholder');
+      const translated = t(key);
+      if (translated) el.placeholder = translated;
+    });
+  }
+
+  function setLocaleWithDOM(locale) {
+    setLocale(locale);
+    try { localStorage.setItem('pv-lang', locale); } catch(e) {}
+    applyTranslations();
+  }
+
+  // Auto apply saved lang on boot
+  try {
+    const saved = localStorage.getItem('pv-lang');
+    if (saved && STRINGS[saved]) {
+      current = saved;
+    }
+  } catch(e) {}
+
+  window.addEventListener('DOMContentLoaded', () => {
+    applyTranslations();
+    const langSelect = document.getElementById('setting-language');
+    if (langSelect) {
+      langSelect.value = current;
+      langSelect.addEventListener('change', (e) => {
+        setLocaleWithDOM(e.target.value);
+      });
+    }
+  });
+
+  global.I18N = { t, setLocale: setLocaleWithDOM, getLocale, locales: Object.keys(STRINGS), applyTranslations };
 })(window);

@@ -1,7 +1,7 @@
-title: "Password Manager"
+title: "password-manager-1kh9"
 eyebrow: SoloHost App
-description: "tạo cho tôi một app : Password Manager     trình quản lý mật khẩu cá nhân, hỗ trợ lưu, tìm kiếm và tổ chức tài khoản một cách an toàn."
-footer_hint: Ready to run on Pi Desktop SoloHost.
+description: "Securely store, organize, and access all your passwords in one private, encrypted vault. Built for everyday users who want a simple, reliable way to manage digital credentials. Self-host with confidence using SoloHost fo"
+footer_hint: "Only enter required secrets (at most 2). Other settings use safe defaults."
 output_file: .env
-after_save: Saved. Start the app from SoloHost.
+after_save: "Settings saved. Start the app from SoloHost."
 fields: []

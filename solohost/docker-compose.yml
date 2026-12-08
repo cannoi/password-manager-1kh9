@@ -1,6 +1,6 @@
 services:
   app:
-    image: ghcr.io/cannoi/password-manager-1kh9:772a5171f6db795e108891712d4dcb17a7dc9919
+    image: ghcr.io/cannoi/password-manager-1kh9:latest
     restart: unless-stopped
     labels:
       pi.ui.primary: "true"

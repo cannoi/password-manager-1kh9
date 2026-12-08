@@ -13,10 +13,10 @@
 <section id="screen-welcome" class="screen screen-center">
   <div class="auth-card glass">
     <div class="brand">🔐</div>
-    <h1>Password Manager</h1>
-    <p class="muted">Your private password vault.</p>
-    <button id="btn-goto-create" class="btn btn-primary btn-block">+ Create Vault</button>
-    <button id="btn-goto-unlock" class="btn btn-ghost btn-block" hidden>Unlock Vault</button>
+    <h1 data-i18n="appName">Password Manager</h1>
+    <p class="muted" data-i18n="tagline">Your private password vault.</p>
+    <button id="btn-goto-create" class="btn btn-primary btn-block" data-i18n="createVault">+ Create Vault</button>
+    <button id="btn-goto-unlock" class="btn btn-ghost btn-block" hidden data-i18n="unlockVault">Unlock Vault</button>
     <p class="fineprint">Your passwords → Your Vault → Your data → Your control.</p>
   </div>
 </section>
@@ -24,10 +24,10 @@
 <!-- ===================== CREATE VAULT ===================== -->
 <section id="screen-create" class="screen screen-center" hidden>
   <div class="auth-card glass">
-    <h2>Create your Vault</h2>
-    <p class="warn">⚠️ Your Master Password protects your vault. We cannot recover it for you.</p>
+    <h2 data-i18n="createVault">Create your Vault</h2>
+    <p class="warn" data-i18n="cannotRecover">⚠️ Your Master Password protects your vault. We cannot recover it for you.</p>
 
-    <label class="field-label" for="create-password">Master Password</label>
+    <label class="field-label" for="create-password" data-i18n="masterPassword">Master Password</label>
     <div class="input-row">
       <input type="password" id="create-password" autocomplete="new-password" placeholder="Master Password">
       <button type="button" class="btn-icon" data-toggle-show="create-password" aria-label="Show password">👁</button>
@@ -35,15 +35,15 @@
     <div class="strength-meter" id="create-strength-meter"><div class="strength-fill" id="create-strength-fill"></div></div>
     <p class="strength-label" id="create-strength-label">&nbsp;</p>
 
-    <label class="field-label" for="create-password-confirm">Confirm Master Password</label>
+    <label class="field-label" for="create-password-confirm" data-i18n="confirmMasterPassword">Confirm Master Password</label>
     <div class="input-row">
       <input type="password" id="create-password-confirm" autocomplete="new-password" placeholder="Confirm Master Password">
       <button type="button" class="btn-icon" data-toggle-show="create-password-confirm" aria-label="Show password">👁</button>
     </div>
 
     <p class="error-text" id="create-error"></p>
-    <button id="btn-create-vault" class="btn btn-primary btn-block">Create Vault</button>
-    <button id="btn-create-cancel" class="btn btn-ghost btn-block">Cancel</button>
+    <button id="btn-create-vault" class="btn btn-primary btn-block" data-i18n="createVault">Create Vault</button>
+    <button id="btn-create-cancel" class="btn btn-ghost btn-block" data-i18n="cancel">Cancel</button>
   </div>
 </section>
 
@@ -51,13 +51,13 @@
 <section id="screen-unlock" class="screen screen-center" hidden>
   <div class="auth-card glass">
     <div class="brand">🔐</div>
-    <h2>Unlock your Vault</h2>
+    <h2 data-i18n="unlockVault">Unlock your Vault</h2>
     <div class="input-row">
       <input type="password" id="unlock-password" autocomplete="current-password" placeholder="Master Password">
       <button type="button" class="btn-icon" data-toggle-show="unlock-password" aria-label="Show password">👁</button>
     </div>
     <p class="error-text" id="unlock-error"></p>
-    <button id="btn-unlock" class="btn btn-primary btn-block">Unlock Vault</button>
+    <button id="btn-unlock" class="btn btn-primary btn-block" data-i18n="unlockVault">Unlock Vault</button>
   </div>
 </section>
 
@@ -65,16 +65,16 @@
 <section id="screen-app" class="screen app-shell" hidden>
 
   <aside class="sidebar">
-    <div class="sidebar-brand">🔐 Password Manager</div>
+    <div class="sidebar-brand" data-i18n="appName">🔐 Password Manager</div>
     <nav class="nav-group">
-      <button class="nav-item active" data-view="vault">🏠 Vault</button>
-      <button class="nav-item" data-view="favorites">⭐ Favorites</button>
-      <button class="nav-item" data-view="recent">🕘 Recent</button>
-      <button class="nav-item" data-view="security">🛡️ Security</button>
-      <button class="nav-item" data-view="settings">⚙️ Settings</button>
+      <button class="nav-item active" data-view="vault"><span data-i18n="vault">🏠 Vault</span></button>
+      <button class="nav-item" data-view="favorites"><span data-i18n="favorites">⭐ Favorites</span></button>
+      <button class="nav-item" data-view="recent"><span data-i18n="recent">🕘 Recent</span></button>
+      <button class="nav-item" data-view="security"><span data-i18n="security">🛡️ Security</span></button>
+      <button class="nav-item" data-view="settings"><span data-i18n="settings">⚙️ Settings</span></button>
     </nav>
     <div class="sidebar-categories" id="sidebar-categories"></div>
-    <button id="btn-lock-now" class="btn btn-ghost btn-block">🔒 Lock Now</button>
+    <button id="btn-lock-now" class="btn btn-ghost btn-block" data-i18n="lockNow">🔒 Lock Now</button>
   </aside>
 
   <header class="topbar">
@@ -90,8 +90,8 @@
     <!-- ---- Vault / Favorites / Recent share the list view ---- -->
     <div id="view-vault" class="view">
       <div class="view-header">
-        <h2 id="view-title">Vault</h2>
-        <button id="btn-add-password" class="btn btn-primary">+ Add Password</button>
+        <h2 id="view-title" data-i18n="vault">Vault</h2>
+        <button id="btn-add-password" class="btn btn-primary" data-i18n="addPassword">+ Add Password</button>
       </div>
       <div class="chips" id="category-chips"></div>
       <ul class="password-list" id="password-list"></ul>
@@ -174,10 +174,10 @@
   </main>
 
   <nav class="bottom-nav">
-    <button class="nav-item active" data-view="vault">🏠<span>Vault</span></button>
-    <button class="nav-item" data-view="favorites">⭐<span>Favorites</span></button>
-    <button class="nav-item" data-view="security">🛡️<span>Security</span></button>
-    <button class="nav-item" data-view="settings">⚙️<span>Settings</span></button>
+    <button class="nav-item active" data-view="vault">🏠<span data-i18n="vault">Vault</span></button>
+    <button class="nav-item" data-view="favorites">⭐<span data-i18n="favorites">Favorites</span></button>
+    <button class="nav-item" data-view="security">🛡️<span data-i18n="security">Security</span></button>
+    <button class="nav-item" data-view="settings">⚙️<span data-i18n="settings">Settings</span></button>
   </nav>
 </section>
 

@@ -1,9 +1,11 @@
-# Password Manager
+# password-manager-1kh9
 
-Suggested app name: Password Manager
-Suggested description: Password Manager: tạo cho tôi một app : Password Manager     trình quản lý mật khẩu cá nhân, hỗ trợ lưu, tìm kiếm và tổ chức tài khoản một cách an toàn.
+Suggested app name: password-manager-1kh9
+Suggested description: Securely store, organize, and access all your passwords in one private, encrypted vault.
+Built for everyday users who want a simple, reliable way to manage digital credentials.
+Self-host with confidence using SoloHost for total control over your personal data.
 
 Docker image:
-ghcr.io/cannoi/password-manager-1kh9:772a5171f6db795e108891712d4dcb17a7dc9919
+ghcr.io/cannoi/password-manager-1kh9:latest
 
 Do not install until this image address exists on GHCR.

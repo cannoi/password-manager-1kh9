@@ -93,6 +93,13 @@
   // ---------------------------------------------------------------------
   async function boot() {
     applyStoredTheme();
+    if (typeof I18n !== 'undefined') {
+      I18n.init();
+      const langSelect = $('setting-language');
+      if (langSelect) {
+        langSelect.value = I18n.getCurrentLang();
+      }
+    }
     const record = await VaultDB.getVaultRecord();
     if (record) {
       show($('btn-goto-unlock'));
@@ -445,7 +452,18 @@
     const pct = [5, 25, 50, 75, 100][score];
     const colors = ['#dc2626', '#dc2626', '#d97706', '#16a34a', '#15803d'];
     if (fill) { fill.style.width = pct + '%'; fill.style.background = colors[score]; }
-    if (lbl) lbl.textContent = password ? label : '\u00A0';
+    if (lbl) {
+      if (!password) {
+        lbl.textContent = '\u00A0';
+      } else {
+        let displayLabel = label;
+        const keys = ['strengthWeak', 'strengthWeak', 'strengthFair', 'strengthStrong', 'strengthVeryStrong'];
+        if (typeof I18n !== 'undefined' && typeof I18n.t === 'function') {
+          displayLabel = I18n.t(keys[score]) || label;
+        }
+        lbl.textContent = displayLabel;
+      }
+    }
   }
 
   // ---------------------------------------------------------------------
@@ -885,6 +903,15 @@
 
     // Settings
     $('setting-theme').addEventListener('change', (e) => { localStorage.setItem('pv-theme', e.target.value); applyStoredTheme(); });
+    const langSelect = $('setting-language');
+    if (langSelect) {
+      langSelect.addEventListener('change', (e) => {
+        if (typeof I18n !== 'undefined') {
+          I18n.setLang(e.target.value);
+          if (typeof toast === 'function') toast('Language updated.');
+        }
+      });
+    }
     $('setting-autolock').addEventListener('change', async (e) => {
       state.data.settings.autoLockMinutes = Number(e.target.value);
       await persist();

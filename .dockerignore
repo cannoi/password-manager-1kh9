@@ -3,3 +3,10 @@ node_modules
 solohost
 *.zip
 .env
+.env.*
+artifacts
+data
+.venv
+coverage
+__MACOSX
+*.log

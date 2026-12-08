@@ -156,7 +156,12 @@
 
     score = Math.max(0, Math.min(4, score));
     const labels = ['Weak', 'Weak', 'Fair', 'Strong', 'Very Strong'];
-    return { score, label: labels[score], entropy };
+    const translationKeys = ['strengthWeak', 'strengthWeak', 'strengthFair', 'strengthStrong', 'strengthVeryStrong'];
+    let localizedLabel = labels[score];
+    if (typeof I18n !== 'undefined' && typeof I18n.t === 'function') {
+      localizedLabel = I18n.t(translationKeys[score]) || labels[score];
+    }
+    return { score, label: localizedLabel, entropy };
   }
 
   global.VaultCrypto = {
